@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - DataClean{% endblock %}
+
+{% block page_title %}Data Redundancy Removal System{% endblock %}
+
+{% block page_subtitle %}Detect, manage, and remove duplicate student records{% endblock %}
+
+{% block content %}
+
+<div class="stats" id="stats-container">
+    <div class="stat-card">
+        <h3>Total Records</h3>
+        <p id="total-records">0</p>
+    </div>
+    <div class="stat-card">
+        <h3>Duplicate Found</h3>
+        <p id="duplicate-records">0</p>
+    </div>
+    <div class="stat-card">
+        <h3>Clean Records</h3>
+        <p id="clean-records">0</p>
+    </div>
+</div>
+
+<div class="content">
+    <div class="form-card">
+        <h2>Add Student Record</h2>
+
+        <form action="/add" method="POST">
+            <div class="input-group">
+                <label>Student Name</label>
+                <input type="text" name="name" placeholder="Enter full name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter email address" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" name="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="input-group">
+                <label>Course</label>
+                <input type="text" name="course" placeholder="Enter course name" required>
+            </div>
+
+            <button type="submit">Add Record</button>
+        </form>
+    </div>
+
+    <div class="info-card">
+        <h2>How It Works</h2>
+        <p>
+            This system checks duplicate student records using email and phone number.
+            It helps maintain clean and accurate database records.
+        </p>
+
+        <div class="steps">
+            <div>1. Add student data</div>
+            <div>2. Detect duplicate records</div>
+            <div>3. Remove redundant data</div>
+            <div>4. Keep database clean</div>
+        </div>
+    </div>
+</div>
+
+<!-- Script to load stats dynamically -->
+<script>
+    function loadStats() {
+        fetch('/stats')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('total-records').textContent = data.total_records;
+                document.getElementById('duplicate-records').textContent = data.duplicate_records;
+                document.getElementById('clean-records').textContent = data.clean_records;
+            })
+            .catch(error => console.error('Error loading stats:', error));
+    }
+
+    // Load stats when page loads
+    window.addEventListener('load', loadStats);
+
+    // Reload stats every 5 seconds
+    setInterval(loadStats, 5000);
+</script>
+
+{% endblock %}

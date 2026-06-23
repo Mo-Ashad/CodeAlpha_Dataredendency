@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Data Redundancy Removal System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>DataClean</h2>
+    <a href="/">Dashboard</a>
+    <a href="/view">Records</a>
+    <a href="/duplicates">Duplicates</a>
+    <a href="/remove">Remove Duplicates</a>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div>
+            <h1>{% block page_title %}Data Redundancy Removal System{% endblock %}</h1>
+            <p>{% block page_subtitle %}Detect, manage, and remove duplicate student records{% endblock %}</p>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                    <button onclick="this.parentElement.style.display='none';" style="float:right; background:none; border:none; color:inherit; cursor:pointer; font-size:18px; padding:0;">&times;</button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<style>
+    .flash-message {
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        font-weight: 500;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .flash-success {
+        background: #d1fae5;
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+
+    .flash-error {
+        background: #fee2e2;
+        color: #7f1d1d;
+        border: 1px solid #fca5a5;
+    }
+
+    .flash-info {
+        background: #dbeafe;
+        color: #082f49;
+        border: 1px solid #7dd3fc;
+    }
+</style>
+
+</body>
+</html>

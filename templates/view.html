@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}All Records - DataClean{% endblock %}
+
+{% block page_title %}All Student Records{% endblock %}
+
+{% block page_subtitle %}View all {{ records|length }} student records in the system{% endblock %}
+
+{% block content %}
+
+<div class="content">
+    <div class="records-card" style="grid-column: 1/-1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h2>Student Records ({{ records|length }})</h2>
+            <a href="/" style="background: #6b7280; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px;">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        {% if records %}
+            <div class="table-container" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e5e7eb; background: #f9fafb;">
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">ID</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Name</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Email</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Phone</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Course</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Added On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr style="border-bottom: 1px solid #e5e7eb; hover: background: #f9fafb;">
+                                <td style="padding: 14px; color: #6b7280;">{{ record.id }}</td>
+                                <td style="padding: 14px; color: #1f2937; font-weight: 500;">{{ record.name }}</td>
+                                <td style="padding: 14px; color: #6b7280;">{{ record.email }}</td>
+                                <td style="padding: 14px; color: #6b7280;">{{ record.phone }}</td>
+                                <td style="padding: 14px; color: #6b7280;">{{ record.course }}</td>
+                                <td style="padding: 14px; color: #6b7280; font-size: 13px;">
+                                    {{ record.created_at[:10] if record.created_at else 'N/A' }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div style="padding: 40px; text-align: center; background: #f3f4f6; border-radius: 12px;">
+                <p style="color: #6b7280; font-size: 16px;">No records found. Add some records to get started!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .records-card {
+        background: white;
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    table tr:hover {
+        background: #f9fafb;
+    }
+
+    .table-container {
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+    }
+
+    table {
+        font-size: 14px;
+    }
+</style>
+
+{% endblock %}

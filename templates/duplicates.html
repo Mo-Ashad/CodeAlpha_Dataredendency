@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Duplicate Records - DataClean{% endblock %}
+
+{% block page_title %}Duplicate Records{% endblock %}
+
+{% block page_subtitle %}Records with duplicate email or phone numbers{% endblock %}
+
+{% block content %}
+
+<div class="content">
+    <div class="duplicates-card" style="grid-column: 1/-1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h2>Duplicate Records ({{ records|length }})</h2>
+            <div style="display: flex; gap: 10px;">
+                {% if records %}
+                    <a href="/remove" style="background: #ef4444; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;">
+                        🗑️ Remove All Duplicates
+                    </a>
+                {% endif %}
+                <a href="/" style="background: #6b7280; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px;">
+                    ← Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        {% if records %}
+            <div class="info-box" style="background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 14px 16px; border-radius: 8px; margin-bottom: 20px;">
+                <strong>⚠️ Warning:</strong> Found {{ records|length }} duplicate record(s). Click "Remove All Duplicates" to keep only the oldest record of each group.
+            </div>
+
+            <div class="table-container" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e5e7eb; background: #f9fafb;">
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">ID</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Name</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Email</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Phone</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Course</th>
+                            <th style="padding: 14px; text-align: left; font-weight: 600; color: #374151;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr style="border-bottom: 1px solid #e5e7eb; background: #fff5f5;">
+                                <td style="padding: 14px; color: #6b7280;">{{ record.id }}</td>
+                                <td style="padding: 14px; color: #1f2937; font-weight: 500;">{{ record.name }}</td>
+                                <td style="padding: 14px; color: #6b7280;">
+                                    <span style="background: #fee2e2; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                        {{ record.email }}
+                                    </span>
+                                </td>
+                                <td style="padding: 14px; color: #6b7280;">
+                                    <span style="background: #fee2e2; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                        {{ record.phone }}
+                                    </span>
+                                </td>
+                                <td style="padding: 14px; color: #6b7280;">{{ record.course }}</td>
+                                <td style="padding: 14px;">
+                                    <span style="background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;">
+                                        Duplicate
+                                    </span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div style="padding: 40px; text-align: center; background: #dcfce7; border: 1px solid #86efac; border-radius: 12px;">
+                <p style="color: #166534; font-size: 16px; font-weight: 500;">✓ No duplicates found! Your database is clean.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .duplicates-card {
+        background: white;
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    table tr:hover {
+        background: #ffe8e8 !important;
+    }
+
+    .table-container {
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .info-box {
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+{% endblock %}
